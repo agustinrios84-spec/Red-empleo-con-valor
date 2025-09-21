@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Red de Empleo con Valor — Inclusión laboral</title>
+  <meta name="description" content="Plataforma de inclusión laboral para personas con discapacidad y adultos mayores. Bolsa de trabajo, capacitación y acompañamiento." />
+
+  <!-- Google-font-like fallback stack (nofetch). Replace with your preferred webfont if desired. -->
+  <style>
+    :root{
+      --blue:#0078D7;
+      --dark:#222;
+      --muted:#666;
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --maxw:1100px;
+      --radius:10px;
+      --accent:#0a66c2;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      margin:0;
+      color:var(--dark);
+      background:linear-gradient(180deg, #fff, var(--bg));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Skip link for a11y */
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: auto;
+      background:#000;color:#fff;padding:.5rem .75rem;border-radius:4px;
+      z-index:100;
+    }
+    .skip-link:focus{left:1rem; top:1rem}
+
+    header{
+      background: #fff;
+      border-bottom: 1px solid #e6e9ee;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(6px);
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 1rem}
+    .nav{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      justify-content:space-between;
+      padding:.8rem 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--dark);
+    }
+    .brand .dot{width:14px;height:14px;background:var(--blue);border-radius:3px;display:inline-block}
+    nav ul{display:flex;gap:.6rem;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);text-decoration:none;padding:.4rem .6rem;border-radius:6px}
+    nav a:hover{background:#f0f6ff;color:var(--blue)}
+    .cta{
+      background:var(--blue);
+      color:#fff;
+      padding:.5rem .9rem;border-radius:8px;
+      text-decoration:none;font-weight:600;
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 540px;
+      gap:2rem;
+      align-items:center;
+      padding:2.25rem 0;
+      max-width:var(--maxw);
+      margin:0 auto;
+    }
+    .hero h1{
+      font-size:2.2rem;margin:.2rem 0;color:var(--dark);
+      line-height:1.05;
+    }
+    .hero p{color:var(--muted);font-size:1.05rem;margin:.75rem 0}
+    .hero .btn{
+      display:inline-block;margin-top:1rem;background:var(--accent);color:#fff;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:700;
+    }
+    .hero .img{
+      background:linear-gradient(180deg,#fff 0,#f9fbff 100%);
+      border-radius:12px;padding:1rem;border:1px solid #e6eefb;
+      box-shadow: 0 6px 20px rgba(10,60,120,0.06);
+    }
+    .hero img{width:100%;height:auto;border-radius:8px;display:block}
+
+    /* Sections */
+    section{padding:2rem 0}
+    .card-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .card{
+      background:var(--card);padding:1.25rem;border-radius:12px;border:1px solid #eef3f8;
+      text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    }
+    .card svg{width:48px;height:48px;margin-bottom:.6rem;fill:var(--blue)}
+    h2.section-title{font-size:1.4rem;margin:.25rem 0 1rem 0}
+    .two-cols{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center}
+    .how-list{display:flex;gap:1rem;align-items:center;justify-content:space-between}
+    .how-step{flex:1;text-align:center;padding:1rem;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid #e9f2ff}
+
+    /* impact counters */
+    .counters{display:flex;gap:1rem;align-items:center}
+    .counter{background:var(--card);padding:1rem;border-radius:10px;flex:1;border:1px solid #eef4f9;text-align:center}
+    .counter h3{font-size:1.6rem;margin:0;color:var(--accent)}
+    .counter p{margin:.25rem 0;color:var(--muted)}
+
+    /* join / contact form */
+    .join{
+      background:linear-gradient(90deg,#fff,#fbfdff);
+      padding:1.5rem;border-radius:12px;border:1px solid #e6eefb;
+    }
+    form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+    form input, form select, form textarea{
+      padding:.6rem .75rem;border-radius:8px;border:1px solid #d9e5f6;font-size:1rem;width:100%;
+    }
+    form textarea{grid-column:1 / -1;min-height:100px;resize:vertical}
+    .form-row{grid-column:1 / -1;display:flex;gap:.6rem}
+    .btn-primary{background:var(--blue);color:#fff;padding:.7rem 1rem;border-radius:10px;border:none;font-weight:700}
+    .small{font-size:.9rem;color:var(--muted)}
+
+    footer{padding:1.25rem 0;border-top:1px solid #e6e9ee;background:#fff}
+    .footer-grid{display:flex;justify-content:space-between;gap:2rem;align-items:center}
+    .social a{margin-right:.5rem;text-decoration:none;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:1.2rem;}
+      .two-cols{grid-template-columns:1fr; gap:1.2rem}
+      .card-row{grid-template-columns:repeat(2,1fr)}
+      form{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .card-row{grid-template-columns:1fr}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .pill{display:inline-block;padding:.25rem .6rem;border-radius:20px;background:#eef8ff;color:var(--blue);font-weight:600}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header role="banner" aria-label="Cabecera">
+    <div class="container nav" role="navigation" aria-label="Menú principal">
+      <div class="brand" aria-hidden="false">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Red de Empleo con Valor</span>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#quienes">Quiénes somos</a></li>
+          <li><a href="#propuesta">Nuestra propuesta</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#impacto">Impacto</a></li>
+          <li><a href="#unete" class="cta">Únete</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="pill" aria-hidden="true">Inclusión laboral</p>
+        <h1 id="hero-title">Inclusión laboral para <strong>todos</strong></h1>
+        <p>Creemos en un mundo donde cada talento merece una oportunidad. Conecta con empleos dignos, capacitación accesible y acompañamiento personalizado.</p>
+        <a href="#propuesta" class="btn" role="button">Conoce más</a>
+        <div style="margin-top:1rem" class="muted small">¿Eres empresa? <a href="#unete">Publica una vacante</a></div>
+      </div>
+
+      <div class="img" aria-hidden="false">
+        <!-- Placeholder image: replace src with your real image -->
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=60" alt="Personas diversas trabajando juntas, sonriendo delante de una laptop">
+      </div>
+    </section>
+
+    <!-- QUIENES SOMOS -->
+    <section id="quienes" class="container" aria-labelledby="q-title">
+      <div class="two-cols">
+        <div>
+          <h2 id="q-title" class="section-title">Quiénes somos</h2>
+          <p class="muted">Somos un proyecto que nace para abrir puertas laborales a personas con discapacidad y adultos mayores. Ofrecemos herramientas, formación y una bolsa de trabajo diseñada para que el talento tenga oportunidades reales.</p>
+          <ul class="small" style="margin-top:1rem">
+            <li><strong>Misión:</strong> Promover empleos dignos y sostenibles.</li>
+            <li><strong>Visión:</strong> Ser la red de inclusión laboral de referencia en Latinoamérica.</li>
+          </ul>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center">
+          <!-- simple illustration (SVG people) -->
+          <svg width="260" height="160" viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de personas diversas">
+            <rect rx="12" width="260" height="160" fill="#fff" stroke="#eef3f8"/>
+            <g transform="translate(18,18)">
+              <circle cx="40" cy="30" r="18" fill="#f6f8fb"/><rect x="24" y="56" width="32" height="46" rx="8" fill="#cfe7ff"/>
+              <circle cx="110" cy="30" r="18" fill="#fff0db"/><rect x="98" y="56" width="32" height="46" rx="8" fill="#ffd8b3"/>
+              <circle cx="180" cy="30" r="18" fill="#e9f7ee"/><rect x="166" y="56" width="32" height="46" rx="8" fill="#bfeed3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPUESTA -->
+    <section id="propuesta" class="container" aria-labelledby="p-title">
+      <h2 id="p-title" class="section-title center">Nuestra Propuesta</h2>
+      <div class="card-row" role="list" aria-label="Servicios principales">
+        <div class="card" role="listitem" aria-label="Bolsa de trabajo inclusiva">
+          <!-- icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z" /></svg>
+          <strong>Bolsa de trabajo</strong>
+          <p class="small muted" style="margin-top:.5rem">Vacantes adaptadas por perfil y accesibilidad.</p>
+        </div>
+
+        <div class="card" role="listitem" aria-label="Capacitación accesible">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v4H2z"/></svg>
+          <strong>Capacitación</strong>
+          <p class="small muted" style="margin-top:.5rem">Cursos con lengua de señas, lectura fácil y adaptaciones.</p>
+        </div>
+
+        <div class="card" role="listitem" aria-label="Acompañamiento y mentoría">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z"/></svg>
+          <strong>Acompañamiento</strong>
+          <p class="small muted" style="margin-top:.5rem">Mentoría dentro de las empresas para una inclusión real.</p>
+        </div>
+
+        <div class="card" role="listitem" aria-label="Red de apoyo empresarial">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/></svg>
+          <strong>Red empresarial</strong>
+          <p class="small muted" style="margin-top:.5rem">Alianzas con ONGs, universidades y gobiernos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="container" aria-labelledby="hf-title">
+      <h2 id="hf-title" class="section-title center">Cómo funciona</h2>
+      <div class="how-list" role="list" aria-label="Pasos de uso">
+        <div class="how-step" role="listitem">
+          <div style="font-size:1.6rem;font-weight:800;color:var(--accent)">1</div>
+          <strong>Regístrate</strong>
+          <p class="small muted">Como candidato o empresa en menos de 5 minutos.</p>
+        </div>
+        <div class="how-step" role="listitem">
+          <div style="font-size:1.6rem;font-weight:800;color:var(--accent)">2</div>
+          <strong>Accede</strong>
+          <p class="small muted">A cursos y recursos adaptados.</p>
+        </div>
+        <div class="how-step" role="listitem">
+          <div style="font-size:1.6rem;font-weight:800;color:var(--accent)">3</div>
+          <strong>Conéctate</strong>
+          <p class="small muted">Con vacantes que valoren tus habilidades.</p>
+        </div>
+        <div class="how-step" role="listitem">
+          <div style="font-size:1.6rem;font-weight:800;color:var(--accent)">4</div>
+          <strong>Crecemos juntos</strong>
+          <p class="small muted">Seguimiento y apoyo durante la incorporación.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACTO -->
+    <section id="impacto" class="container" aria-labelledby="i-title">
+      <h2 id="i-title" class="section-title center">Impacto social</h2>
+      <div style="margin-top:1rem" class="counters" role="list" aria-label="Indicadores">
+        <div class="counter" role="listitem" aria-label="Personas capacitadas">
+          <h3 id="c1">+0</h3>
+          <p class="small muted">Personas capacitadas</p>
+        </div>
+        <div class="counter" role="listitem" aria-label="Empleos generados">
+          <h3 id="c2">+0</h3>
+          <p class="small muted">Empleos generados</p>
+        </div>
+        <div class="counter" role="listitem" aria-label="Empresas aliadas">
+          <h3 id="c3">+0</h3>
+          <p class="small muted">Empresas aliadas</p>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem">
+        <blockquote style="border-left:4px solid #e6f2ff;padding:1rem;background:#fbfdff;border-radius:8px">
+          <p style="margin:0"><strong>Testimonio:</strong> “Gracias a la capacitación encontré un trabajo donde me respetan y puedo crecer.” — Rosa, 57 años.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- UNETE (CALL TO ACTION + FORM) -->
+    <section id="unete" class="container" aria-labelledby="u-title">
+      <h2 id="u-title" class="section-title center">Únete</h2>
+      <div class="join" role="form" aria-label="Formulario de registro">
+        <p class="muted center">¿Quieres publicar una vacante o encontrar trabajo? Completa el formulario y nos pondremos en contacto.</p>
+
+        <form id="joinForm" onsubmit="event.preventDefault(); submitForm();">
+          <input type="text" name="name" placeholder="Tu nombre completo" required aria-label="Nombre completo">
+          <input type="email" name="email" placeholder="Correo electrónico" required aria-label="Correo electrónico">
+          <select name="role" aria-label="Eres" required>
+            <option value="">Selecciona tu rol</option>
+            <option value="candidato">Candidato</option>
+            <option value="empresa">Empresa / Reclutador</option>
+            <option value="aliado">Aliado (ONG, universidad)</option>
+          </select>
+          <input type="text" name="location" placeholder="Ciudad / Estado" aria-label="Ciudad o estado">
+          <textarea name="message" placeholder="Cuéntanos brevemente tu interés (opcional)"></textarea>
+
+          <div style="display:flex;gap:.6rem;align-items:center;justify-content:flex-end">
+            <button class="btn-primary" type="submit">Enviar</button>
+          </div>
+        </form>
+        <p class="small muted" style="margin-top:.6rem">También puedes escribirnos a <a href="mailto:contacto@redempleovalor.org">contacto@redempleovalor.org</a> o por WhatsApp: <a href="https://wa.me/5213312345678" target="_blank" rel="noopener">+52 1 33 1234 5678</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid" role="contentinfo">
+      <div>
+        <strong>Red de Empleo con Valor</strong>
+        <div class="small muted">Derechos reservados • 2025</div>
+      </div>
+      <div class="social small muted" aria-label="Redes sociales" role="navigation">
+        <a href="#" aria-label="LinkedIn">LinkedIn</a> •
+        <a href="#" aria-label="Instagram">Instagram</a> •
+        <a href="#" aria-label="Facebook">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal JS for counters and form demo -->
+  <script>
+    // Demo counters: replace with real data from backend or CMS
+    const counters = [
+      {id:'c1',value:520},
+      {id:'c2',value:210},
+      {id:'c3',value:46},
+    ];
+
+    function animateCounters(){
+      counters.forEach(obj=>{
+        const el = document.getElementById(obj.id);
+        if(!el) return;
+        let start = 0;
+        const end = obj.value;
+        const stepTime = Math.max(20, Math.floor(1000 / end));
+        const timer = setInterval(()=>{
+          start += Math.ceil(end/30);
+          if(start >= end){ start = end; clearInterval(timer); }
+          el.textContent = "+" + start;
+        }, stepTime);
+      });
+    }
+    window.addEventListener('load', animateCounters);
+
+    // Form handler (demo)
+    function submitForm(){
+      const form = document.getElementById('joinForm');
+      const data = new FormData(form);
+      // For demo we just show an alert. Replace with fetch() to your API endpoint.
+      const name = data.get('name') || 'Amig@';
+      alert(name + ", ¡gracias! Recibimos tu mensaje. Pronto nos comunicaremos contigo.");
+      form.reset();
+    }
+  </script>
+</body>
+</html>
